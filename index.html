@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PortalTab · 2-Window Physics Handoff</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main class="stage" id="stage">
+  <!-- ── CANVAS: ball + walls ─────────────────────────────── -->
+  <canvas id="canvas" aria-label="Physics sandbox"></canvas>
+
+  <!-- ── PORTAL EDGE GLOW STRIPS ──────────────────────────── -->
+  <div class="portal-edge left"  id="edgeLeft"  aria-hidden="true"></div>
+  <div class="portal-edge right" id="edgeRight" aria-hidden="true"></div>
+
+  <!-- ── HUD ──────────────────────────────────────────────── -->
+  <header class="hud" role="status" aria-live="polite">
+    <div class="hud-item">
+      <span class="dot" id="peerDot"></span>
+      <span id="peerStatus">searching for peer…</span>
+    </div>
+    <div class="hud-item mono" id="windowId">id: —</div>
+    <div class="hud-item mono" id="bounds">x:— y:— w:— h:—</div>
+    <div class="hud-item mono" id="fps">fps: —</div>
+  </header>
+
+  <!-- ── CONTROLS ─────────────────────────────────────────── -->
+  <div class="controls">
+    <button id="btnSpawn" class="pill">⟲ Reset / Spawn Ball</button>
+    <button id="btnFlick" class="pill ghost">💨 Flick Mode: ON</button>
+  </div>
+
+  <!-- ── HINT ─────────────────────────────────────────────── -->
+  <footer class="hint" id="hint">
+    drag on canvas to flick the ball · place two windows side-by-side · portal edges glow when linked
+  </footer>
+</main>
+
+<script src="sync.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
